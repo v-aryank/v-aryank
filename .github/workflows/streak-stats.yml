@@ -16,15 +16,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Create profile directory
-        run: mkdir -p profile
+      - name: Test streak calculations
+        run: python3 -m unittest discover -s tests
 
       - name: Generate GitHub Streak
-        uses: zients/github-readme-streak-stats@v2
-        with:
-          options: user=v-aryank&theme=tokyonight&hide_border=true&disable_animations=true
-          path: profile/streak.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/generate_streak.py --user "${{ github.repository_owner }}"
 
       - name: Commit streak card
         run: |
